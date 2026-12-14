@@ -6,7 +6,10 @@ declare global {
   var db: Database.Database | undefined;
 }
 
-const dbPath = path.resolve(process.cwd(), "taziah.db");
+// Vercel's filesystem is read-only, so the hosted site keeps an in-memory,
+// read-only copy holding the opening prayer. Local runs write to taziah.db.
+const isReadOnlyHost = Boolean(process.env.VERCEL);
+const dbPath = isReadOnlyHost ? ":memory:" : path.resolve(process.cwd(), "taziah.db");
 
 export const db = globalThis.db || new Database(dbPath);
 
@@ -30,3 +33,12 @@ db.exec(`
     downloads INTEGER DEFAULT 0
   );
 `);
+
+if (isReadOnlyHost) {
+  db.pragma("query_only = OFF");
+  db.exec(`
+    INSERT OR IGNORE INTO condolences (id, name, message, created_at, approved)
+    VALUES (1, 'زائر كريم', 'اللَّهُمَّ اغْفِرْ لَهُ وَارْحَمْهُ، وَعَافِهِ وَاعْفُ عَنْهُ، وَأَكْرِمْ نُزُلَهُ، وَوَسِّعْ مَدْخَلَهُ.', '2026-06-29T17:59:32.987Z', 1);
+  `);
+  db.pragma("query_only = ON");
+}
