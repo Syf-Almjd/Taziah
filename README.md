@@ -42,7 +42,7 @@ npm install
 npm run dev      # http://localhost:3000
 ```
 
-`npm run build` and `npm start` produce and serve a production build. The database file `taziah.db` is created in the project root if it does not exist, so the host needs a writable file system.
+`npm run build` and `npm start` produce and serve a production build. Locally, `taziah.db` is created in the project root and is ignored by git. On Vercel the file system is read-only, so the site uses an in-memory, read-only database holding the opening prayer; a hosted database is needed to accept new messages there.
 
 ## Author
 
