@@ -1,19 +1,49 @@
 # In Loving Memory of Suliaman Abu Anza
 
-This project is a dedicated memorial website for the late **Suliaman Abu Anza**. It serves as a peaceful space for family, friends, and visitors to honor his memory, listen to Quran recitations, and leave messages of condolence.
+A memorial website for the late **Suliaman Abu Anza**, may God have mercy on him. It is a quiet place for family, friends and visitors to remember him, listen to Quran recitations, and leave words of condolence and prayer.
 
----
-
-## Features
-
-- **Quran Recitations**: A selection of beautiful Quran recitations dedicated to his soul.
-- **Condolence Guestbook**: A space for visitors to write messages of comfort, prayers, and share their memories of Suliaman.
-- **Visitor Prayers**: A dedicated section to offer prayers (Du'a) for his peace and mercy.
-
----
-
-## How to View and Share
-
-Visitors can browse the page, listen to the recitations, and send their condolences directly using the form at the bottom of the page. All messages are displayed instantly to comfort those who visit.
+Live page: [suliaman-abu-anza.vercel.app](http://suliaman-abu-anza.vercel.app/)
 
 *We ask you to pray for mercy and forgiveness for his soul.*
+
+---
+
+## What the page offers
+
+- **Quran recitations:** a short playlist (Al-Fatiha, Al-Ikhlas, Al-Falaq, An-Nas) that visitors can play or download, dedicated to his soul.
+- **Condolence guestbook:** visitors can write a message of comfort, a prayer, or a memory. Messages appear on the page as they are sent.
+- **Arabic, right-to-left:** the page is written in Arabic.
+
+## Technical notes
+
+Built with Next.js (App Router), React, TypeScript and Tailwind CSS. Messages and play counts are stored in a local SQLite database through `better-sqlite3`.
+
+```mermaid
+flowchart LR
+    Visitor["Visitor"] --> Page["Next.js page"]
+    Page -->|"Server Actions"| DB[("SQLite: condolences, track_stats")]
+    Page --> Audio["Recitations (public/assets/audio)"]
+```
+
+```
+src/
+  app/page.tsx      the memorial page
+  app/actions.ts    server actions for messages and play counts
+  lib/db.ts         SQLite setup (creates tables on first run)
+public/assets/      audio and images
+```
+
+### Run locally
+
+Requires Node.js 20+ and npm.
+
+```bash
+npm install
+npm run dev      # http://localhost:3000
+```
+
+`npm run build` and `npm start` produce and serve a production build. The database file `taziah.db` is created in the project root if it does not exist, so the host needs a writable file system.
+
+## Author
+
+Built by [Saif Almajd](https://github.com/Syf-Almjd).
